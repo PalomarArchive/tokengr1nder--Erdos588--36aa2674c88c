@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: "Erdős 588 on lines containing exactly k points in the real plane"
+  description: >-
+    For each fixed integer k ≥ 4, among all sets of n points in the real
+    Euclidean plane with no k + 1 collinear, the maximum number of lines
+    containing exactly k points is o(n²). The Lean proof adapts the four-point
+    argument of Epoch Research for Erdős 101 to a fixed arbitrary bound on
+    concurrency. It also proves that the extremal function in the Euclidean
+    statement of Formal Conjectures equals the product-plane extremal
+    function used in the proof, for all natural numbers k and n.
+  authors:
+    - Tokengrinder
+  responsible_maintainers:
+    - Tokengrinder
+  license: Apache-2.0
+
+sources:
+  - title: "Erdős Problems, problem 588"
+    id: "https://www.erdosproblems.com/588"
+    type: other
+    relationship: formalizes
+    note: >-
+      The question asks for a little-o bound on the number of lines with
+      at least k points when k + 1 collinear points are forbidden. We prove
+      the affirmative statement with exactly k points and verify the
+      equivalence of the two counts.
+  - title: "Erdős Problems, problem 101"
+    id: "https://www.erdosproblems.com/101"
+    type: other
+    relationship: adapts
+    note: >-
+      We extend the argument for k = 4 from Epoch Research's proof cited
+      below. Marking four witnesses on each rich line leaves the maximum
+      allowed number of concurrent wires as a separate fixed parameter.
+  - title: "Collinear triples, cubic curves and visibility Ramsey"
+    authors:
+      - Nempnett Thrubwell
+    id: "https://hexagonmath.org/pdf/2612.01655v1"
+    type: paper
+    relationship: background
+    note: >-
+      The bounded-collinearity setting in this preprint motivated our
+      approach. Its cubic-curve theorem is not a premise of the proof.
+
+related_formalizations:
+  - id: "https://github.com/epoch-research/LeanOpenProblems-results/tree/bc034f995df7176a1a44199f665f936b18ea0d17/runs/bloom68-gpt62astra-long-trajectory/b68p-seq-e101-0jjt5flxutgujf23/Erdos101.erdos_101/Submission"
+    relationship: adapts
+    note: >-
+      Epoch Research, FrontierMath Erdős, long-trajectory GPT-6.2 Astra
+      proof of Erdős 101. Most of the Lean development comes from this
+      source. We replace its input, generalize its sweep, incidence and
+      sampling estimates, split its certificate checks and port the
+      development to Lean's module system. See README.md for details.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e028240a61822d970c933f4656f51da025cf200b/FormalConjectures/ErdosProblems/588.lean"
+    relationship: adapts
+    note: >-
+      The Formal Conjectures Authors supplied the theorem statement and
+      Euclidean definitions. The theorem signature is verbatim. The
+      solution supplies its proof without importing a conjecture file.
+
+classification:
+  arxiv:
+    - math.CO
+    - math.MG
+  msc2020:
+    - 52C10
+
+status:
+  scope: >-
+    The single target is the affirmative main statement of problem 588.
+    The bound is asymptotic for each fixed k. The proof gives no explicit
+    rate and makes no claim about the other variants in Formal Conjectures.
+    The statement-only Challenge is independent of the proof tree.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: Erdos588.erdos_588
+      file: Submission/E101/Official.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        AI agents found the generalization, adapted the upstream Lean
+        development, proved the coordinate transport, checked the statement
+        against its source, ran Lean and prepared the repository.
+      prompting_notes: >-
+        The human maintainer set the problem, requested the exact official
+        statement, required a kernel-checked proof using only standard
+        axioms and directed the publication process.
+    - method: agent
+      framework: GPT-6.2 Astra
+      tool_setup: >-
+        Epoch Research's upstream experiment produced the proof for
+        Erdős 101 on which this development relies.
+  notes: >-
+    AI involvement was substantive throughout. Earlier exploratory work
+    also involved Gemini. The upstream experiment is credited separately
+    from the new work.
+
+fidelity:
+  divergences: >-
+    The theorem has the signature of Erdos588.erdos_588 in Formal
+    Conjectures at e028240a61822d970c933f4656f51da025cf200b. We omit
+    catalogue attributes and unrelated definitions and use a newer Lean
+    and Mathlib for the registry. The proof internally uses finite sets
+    of ordered pairs. Erdos588.numLinesWithPointsMax_eq_f identifies
+    the extremal functions for every k and n.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    AI agents compared the source statement and the definitions and
+    checked the proof in Lean. No independent human peer review is claimed.
+
+alignment:
+  namespace: Erdos588
+  statements:
+    - source: "Erdős problem 588, main statement"
+      lean: Erdos588.erdos_588
+      module: Submission.E101.Official
+      status: proved
